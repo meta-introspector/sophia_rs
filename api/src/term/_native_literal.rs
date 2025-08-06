@@ -34,7 +34,7 @@ impl Term for f64 {
         Some(MownStr::from(format!("{}", self)))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_DOUBLE)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_DOUBLE.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None
@@ -70,7 +70,7 @@ impl Term for i32 {
         Some(MownStr::from(format!("{}", self)))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_INTEGER)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_INTEGER.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None
@@ -107,7 +107,7 @@ impl Term for isize {
         Some(MownStr::from(format!("{}", self)))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_INTEGER)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_INTEGER.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None
@@ -144,7 +144,7 @@ impl Term for usize {
         Some(MownStr::from(format!("{}", self)))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_INTEGER)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_INTEGER.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None
@@ -183,7 +183,7 @@ impl Term for str {
         Some(MownStr::from(self))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_STRING)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_STRING.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None
@@ -219,7 +219,7 @@ impl Term for bool {
         Some(MownStr::from(if *self { "true" } else { "false" }))
     }
     fn datatype(&self) -> Option<IriRef<MownStr>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(&XSD_BOOLEAN)))
+        Some(IriRef::new_unchecked(MownStr::from(XSD_BOOLEAN.as_ref())))
     }
     fn language_tag(&self) -> Option<LanguageTag<MownStr>> {
         None

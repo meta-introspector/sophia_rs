@@ -445,7 +445,7 @@ pub trait Term: std::fmt::Debug {
         k.hash(state);
         match k {
             TermKind::Iri => Hash::hash(self.iri().unwrap().as_str(), state),
-            TermKind::BlankNode => Hash::hash(self.bnode_id().unwrap().as_str(), state),
+            TermKind::BlankNode => Hash::hash(self.bnode_id().unwrap().as_ref().as_ref(), state),
             TermKind::Literal => {
                 self.lexical_form().unwrap().hash(state);
                 match self.language_tag() {
@@ -464,7 +464,7 @@ pub trait Term: std::fmt::Debug {
                 t.p().hash(state);
                 t.o().hash(state);
             }
-            TermKind::Variable => Hash::hash(self.variable().unwrap().as_str(), state),
+            TermKind::Variable => Hash::hash(self.variable().unwrap().as_ref().as_ref(), state),
         }
     }
 

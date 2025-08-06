@@ -1,11 +1,12 @@
+use std::fmt::Debug;
 use super::*;
 use mownstr::MownStr;
 use sophia_iri::{Iri, IriRef};
 use std::borrow::Borrow;
 
-impl<T> Term for Iri<T>
+impl<T: Borrow<str> + Debug> Term for Iri<T>
 where
-    T: Borrow<str>,
+    T: Borrow<str> + Debug,
 {
     type BorrowTerm<'x>
         = &'x Self
@@ -16,16 +17,16 @@ where
         TermKind::Iri
     }
     fn iri(&self) -> Option<IriRef<MownStr<'_>>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(self.as_str())))
+        Some(IriRef::new_unchecked(MownStr::from(self.as_ref())))
     }
     fn borrow_term(&self) -> Self::BorrowTerm<'_> {
         self
     }
 }
 
-impl<T> Term for IriRef<T>
+impl<T: Borrow<str> + Debug> Term for IriRef<T>
 where
-    T: Borrow<str>,
+    T: Borrow<str> + Debug,
 {
     type BorrowTerm<'x>
         = &'x Self
@@ -36,7 +37,7 @@ where
         TermKind::Iri
     }
     fn iri(&self) -> Option<IriRef<MownStr<'_>>> {
-        Some(IriRef::new_unchecked(MownStr::from_ref(self.as_str())))
+        Some(IriRef::new_unchecked(MownStr::from(self.as_ref())))
     }
     fn borrow_term(&self) -> Self::BorrowTerm<'_> {
         self
