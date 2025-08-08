@@ -57,9 +57,9 @@ wrap! { BnodeId borrowing str :
 #[error("The given blank node identifier '{0}' does not comply with Turtle's BLANK_NODE_LABEL")]
 pub struct InvalidBnodeId(pub String);
 
-impl<T> Term for BnodeId<T>
+impl<T: Borrow<str> + Debug> Term for BnodeId<T>
 where
-    T: Borrow<str>,
+    T: Borrow<str> + Debug,
 {
     type BorrowTerm<'x>
         = &'x Self
@@ -70,7 +70,7 @@ where
         TermKind::BlankNode
     }
     fn bnode_id(&self) -> Option<BnodeId<MownStr>> {
-        Some(self.as_ref().map_unchecked(MownStr::from_ref))
+        Some(self.as_ref().map_unchecked(MownStr::from))
     }
     fn borrow_term(&self) -> Self::BorrowTerm<'_> {
         self
